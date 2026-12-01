@@ -116,9 +116,9 @@ export function CompanyPage() {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <p className="text-xs uppercase tracking-[0.2em] text-gray-secondary">
-                    {founder.eyebrow}
-                  </p>
+                  {founder.eyebrow && (
+                    <p className="text-xs uppercase tracking-[0.2em] text-gray-secondary">{founder.eyebrow}</p>
+                  )}
                   <h3 className="mt-3 font-heading text-2xl font-bold uppercase leading-tight tracking-tight-heading text-text-primary md:text-3xl">
                     {founder.slug ? (
                       <Link href={`/founder/${founder.slug}`} className="hover:text-accent">

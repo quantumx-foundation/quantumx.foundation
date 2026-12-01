@@ -65,7 +65,7 @@ export const studioPhilosophy = {
   imageAlt: 'QuantumX launch – Ajmal and team with QuantumX banner',
   headshotSrc: '/images/founder/ajmal-headshot-3256eba3.webp',
   name: 'Ajmal Ibn Mohammed Althaf',
-  role: 'Founder, QuantumX Foundation',
+  role: 'Scientific Lead, QuantumX Foundation',
   profileHref: '/founder/ajmal',
 } as const;
 

@@ -24,9 +24,9 @@ export function FounderProfile({ founder }: { founder: Founder }) {
             animate={{ opacity: 1, y: 0 }}
             transition={defaultTransition}
           >
-            <p className="text-xs uppercase tracking-[0.2em] text-gray-secondary">
-              {founder.eyebrow}
-            </p>
+            {founder.eyebrow && (
+              <p className="text-xs uppercase tracking-[0.2em] text-gray-secondary">{founder.eyebrow}</p>
+            )}
             <h1 className="mt-4 font-heading text-clamp-display font-bold uppercase leading-none tracking-tight-heading text-text-primary">
               {founder.name}
             </h1>
