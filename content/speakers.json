@@ -3,6 +3,22 @@
   "subheading": "Researchers, founders, and engineers who have spoken at QuantumX events, workshops, and community sessions.",
   "speakers": [
     {
+      "name": "Anders Indset",
+      "title": "Founder & Chairman, tomorrowmensch AG",
+      "photo": "/images/speakers/anders-indset.webp",
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/andersindset/"
+      }
+    },
+    {
+      "name": "Fida AbdulRasheed",
+      "title": "Quantum Computing & AI Practitioner",
+      "photo": "/images/speakers/fida-abdulrasheed.webp",
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/fida-abdulrasheed-705309308/"
+      }
+    },
+    {
       "name": "Dr. Subarna Roy",
       "title": "Chief Data Scientist & Quantum Ambassador, IBM",
       "photo": "/images/speakers/subarna-roy.webp"
