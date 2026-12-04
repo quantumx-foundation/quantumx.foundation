@@ -11,14 +11,6 @@
       }
     },
     {
-      "name": "Fida AbdulRasheed",
-      "title": "Quantum Computing & AI Practitioner",
-      "photo": "/images/speakers/fida-abdulrasheed.webp",
-      "links": {
-        "linkedin": "https://www.linkedin.com/in/fida-abdulrasheed-705309308/"
-      }
-    },
-    {
       "name": "Dr. Subarna Roy",
       "title": "Chief Data Scientist & Quantum Ambassador, IBM",
       "photo": "/images/speakers/subarna-roy.webp"
@@ -102,6 +94,14 @@
       "name": "Raul John Aju",
       "title": "CEO, ThinkCraft.learn",
       "photo": "/images/speakers/raul-john-aju.webp"
+    },
+    {
+      "name": "Fida AbdulRasheed",
+      "title": "Quantum Computing & AI Practitioner",
+      "photo": "/images/speakers/fida-abdulrasheed.webp",
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/fida-abdulrasheed-705309308/"
+      }
     },
     {
       "name": "Ajmal Ibn Mohammed Althaf",
