@@ -4,9 +4,12 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { defaultViewport, defaultTransition } from '@/lib/motion-variants';
 import { speakersContent, type Speaker } from '@/content/speakers';
+import { toSpeakers } from '@/content/feed';
+import { useLive } from '@/lib/use-live';
 import { SpeakerCard } from '@/components/speakers/SpeakerCard';
 
-export function SpeakersPage({ speakers }: { speakers: Speaker[] }) {
+export function SpeakersPage({ speakers: built }: { speakers: Speaker[] }) {
+  const speakers = useLive(built, '/api/speakers', toSpeakers);
   return (
     <main className="min-h-screen bg-background text-text-primary">
       {/* Hero */}
@@ -28,6 +31,8 @@ export function SpeakersPage({ speakers }: { speakers: Speaker[] }) {
       {/* Speaker grid */}
       <section className="mx-auto max-w-7xl px-6 pb-section md:px-10">
         <motion.div
+          // A new list (the live feed replacing the built one) replays the entrance.
+          key={speakers.map((s) => s.name).join('|')}
           className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:gap-x-8 md:gap-y-16 lg:grid-cols-4 xl:grid-cols-5"
           initial="hidden"
           whileInView="visible"

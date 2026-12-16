@@ -1,8 +1,10 @@
 /**
  * Events and speakers come from quantumx.community, which reads them from the
- * QuantumX admin portal. This site is a static export, so they are read once
- * per build; the admin portal starts a Netlify build after each change. A
- * failed read fails the build, and Netlify keeps the last good deploy live.
+ * QuantumX admin portal. This site is a static export, so they are written
+ * into the pages at build time (for search engines and a first paint with no
+ * pop-in), then read again in the browser (lib/use-live.ts) so a change shows
+ * without a rebuild. A failed read here fails the build, and Netlify keeps the
+ * last good deploy live.
  *
  * Read with node:https rather than fetch: Next caches fetch between builds and
  * treats an uncached fetch as a page that renders per visit, which a static
@@ -10,10 +12,11 @@
  */
 
 import { get } from 'node:https';
-import { eventsContent, type Event } from '@/content/events';
-import { speakersContent, type Speaker } from '@/content/speakers';
+import type { Event } from '@/content/events';
+import type { Speaker } from '@/content/speakers';
+import { COMMUNITY_API, toEvents, toSpeakers, type FeedEvent, type FeedSpeaker } from '@/content/feed';
 
-const ORIGIN = (process.env.COMMUNITY_API_ORIGIN || 'https://quantumx.community').replace(/\/$/, '');
+const ORIGIN = (process.env.COMMUNITY_API_ORIGIN || COMMUNITY_API).replace(/\/$/, '');
 
 const reads = new Map<string, Promise<unknown>>();
 
@@ -48,42 +51,12 @@ function read<T>(path: string): Promise<T> {
   return reads.get(path) as Promise<T>;
 }
 
-type CommunityEvent = {
-  title: string;
-  date: string;
-  displayDate: string;
-  venue: string;
-  city: string;
-  country: string | null;
-  image: string | null;
-  url: string | null;
-};
-
-/** Shown when an event has no image yet. */
-const FALLBACK_THUMBNAIL = '/images/brand/og-cover.png';
-
-function location(e: CommunityEvent): string {
-  if (e.country === 'online') return 'Online';
-  if (!e.venue || !e.city || e.venue.includes(e.city)) return e.venue || e.city;
-  return `${e.venue}, ${e.city}`;
-}
-
 /** Every listed event, upcoming soonest first, then past most recent first. */
 export async function loadEvents(): Promise<Event[]> {
-  const { events } = await read<{ events: CommunityEvent[] }>('/api/events');
-  return events.map((e) => ({
-    title: e.title,
-    date: e.date,
-    displayDate: e.displayDate,
-    location: location(e),
-    thumbnail: e.image ?? FALLBACK_THUMBNAIL,
-    registerUrl: e.url ?? '',
-    detailsUrl: (e.url && eventsContent.detailsUrls[e.url]) || undefined,
-  }));
+  return toEvents(await read<{ events: FeedEvent[] }>('/api/events'));
 }
 
-/** The speaker wall, in the admin portal's order, with links kept in speakers.json. */
+/** The speaker wall, in the admin portal's order. */
 export async function loadSpeakers(): Promise<Speaker[]> {
-  const { speakers } = await read<{ speakers: { name: string; title: string; image: string }[] }>('/api/speakers');
-  return speakers.map((s) => ({ name: s.name, title: s.title, photo: s.image, ...speakersContent.extras[s.name] }));
+  return toSpeakers(await read<{ speakers: FeedSpeaker[] }>('/api/speakers'));
 }

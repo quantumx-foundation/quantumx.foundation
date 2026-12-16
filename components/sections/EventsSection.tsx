@@ -4,9 +4,12 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { defaultViewport, defaultTransition } from '@/lib/motion-variants';
 import { eventsContent, recentEvents, type Event } from '@/content/events';
+import { toEvents } from '@/content/feed';
+import { useLive } from '@/lib/use-live';
 import { EventCard } from '@/components/events/EventCard';
 
-export function EventsSection({ events: listed }: { events: Event[] }) {
+export function EventsSection({ events: built }: { events: Event[] }) {
+  const listed = useLive(built, '/api/events', toEvents);
   const events = recentEvents(listed, 6);
 
   return (
@@ -30,6 +33,8 @@ export function EventsSection({ events: listed }: { events: Event[] }) {
 
         {/* Events grid */}
         <motion.div
+          // A new list (the live feed replacing the built one) replays the entrance.
+          key={events.map((e) => e.title).join('|')}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8"
           initial="hidden"
           whileInView="visible"

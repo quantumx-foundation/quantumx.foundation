@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { defaultViewport, defaultTransition } from '@/lib/motion-variants';
 import { eventsContent, isUpcoming, sortedEvents, type Event } from '@/content/events';
+import { toEvents } from '@/content/feed';
+import { useLive } from '@/lib/use-live';
 import { EventCard } from '@/components/events/EventCard';
 import { MomentsGallery } from '@/components/events/MomentsGallery';
 import { site } from '@/content/site';
@@ -24,7 +26,8 @@ const eventFilters = [
 
 type EventFilter = (typeof eventFilters)[number]['id'];
 
-export function EventsPage({ events: listed }: { events: Event[] }) {
+export function EventsPage({ events: built }: { events: Event[] }) {
+  const listed = useLive(built, '/api/events', toEvents);
   const [filter, setFilter] = useState<EventFilter>('all');
   const allEvents = sortedEvents(listed);
   const groups: Record<EventFilter, typeof allEvents> = {
@@ -131,7 +134,8 @@ export function EventsPage({ events: listed }: { events: Event[] }) {
           </p>
         ) : (
           <motion.div
-            key={filter}
+            // A new filter, or the live feed replacing the built list, replays the entrance.
+            key={`${filter}:${events.map((e) => e.title).join('|')}`}
             className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8"
             initial="hidden"
             whileInView="visible"
