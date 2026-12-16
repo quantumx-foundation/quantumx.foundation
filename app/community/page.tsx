@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { loadEvents } from '@/lib/community';
 import { EventsPage } from './EventsPage';
 
 export const metadata: Metadata = {
@@ -31,6 +32,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
-  return <EventsPage />;
+export default async function Page() {
+  return <EventsPage events={await loadEvents()} />;
 }

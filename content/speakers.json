@@ -1,128 +1,19 @@
 {
   "heading": "Speakers",
   "subheading": "Researchers, founders, and engineers who have spoken at QuantumX events, workshops, and community sessions.",
-  "speakers": [
-    {
-      "name": "Anders Indset",
-      "title": "Founder & Chairman, tomorrowmensch AG",
-      "photo": "/images/speakers/anders-indset.webp",
+  "extras": {
+    "Anders Indset": {
       "links": {
         "linkedin": "https://www.linkedin.com/in/andersindset/"
       }
     },
-    {
-      "name": "Dr. Subarna Roy",
-      "title": "Chief Data Scientist & Quantum Ambassador, IBM",
-      "photo": "/images/speakers/subarna-roy.webp"
-    },
-    {
-      "name": "Shaik Aleem Ur Rehaman",
-      "title": "Principal Design Engineer, Microsoft",
-      "photo": "/images/speakers/shaik-aleem-ur-rehaman.webp"
-    },
-    {
-      "name": "Vandna Chaturvedi",
-      "title": "C-DAC India",
-      "photo": "/images/speakers/vandna-chaturvedi.webp"
-    },
-    {
-      "name": "Dr. Toji Thomas",
-      "title": "Technical Support Engineer, Thorlabs",
-      "photo": "/images/speakers/toji-thomas.webp"
-    },
-    {
-      "name": "Dr. Kameshwari AVS",
-      "title": "Assistant Professor, VIT Vellore",
-      "photo": "/images/speakers/kameshwari-avs.webp"
-    },
-    {
-      "name": "Dr. Manjunath R Kounte",
-      "title": "Dean-Academics, Professor & HOD, Electronics and Communication Engineering",
-      "photo": "/images/speakers/manjunath-r-kounte.webp"
-    },
-    {
-      "name": "Dr. Tabassum Ara",
-      "title": "Professor & Head, AI & ML, HKBK College of Engineering",
-      "photo": "/images/speakers/tabassum-ara.webp"
-    },
-    {
-      "name": "Zachary Pederson",
-      "title": "Management Team, Girls in Quantum",
-      "photo": "/images/speakers/zachary-pederson.webp"
-    },
-    {
-      "name": "Vyahriti Vootla",
-      "title": "Research, Girls in Quantum",
-      "photo": "/images/speakers/vyahriti-vootla.webp"
-    },
-    {
-      "name": "Ishita Anand",
-      "title": "Project and Team Management, Girls in Quantum",
-      "photo": "/images/speakers/ishita-anand.webp"
-    },
-    {
-      "name": "Astha",
-      "title": "Content and Design, Girls in Quantum",
-      "photo": "/images/speakers/astha.webp"
-    },
-    {
-      "name": "Dhruv Sachdeva",
-      "title": "Quantum Content Lead, tomorrowmensch & IBM Qiskit Advocate",
-      "photo": "/images/speakers/dhruv-sachdeva.webp"
-    },
-    {
-      "name": "Shafi Shoukath",
-      "title": "Founder, WOI.eco",
-      "photo": "/images/speakers/shafi-shoukath.webp"
-    },
-    {
-      "name": "Amar Dixit",
-      "title": "CEO, SwiftSeeds, WOI India",
-      "photo": "/images/speakers/amar-dixit.webp"
-    },
-    {
-      "name": "Akash Deb",
-      "title": "Founder & CEO, Elato AI",
-      "photo": "/images/speakers/akash-deb.webp"
-    },
-    {
-      "name": "Akshat Agarwal",
-      "title": "Founder, Arrayah Australia",
-      "photo": "/images/speakers/akshat-agarwal.webp"
-    },
-    {
-      "name": "Raul John Aju",
-      "title": "CEO, ThinkCraft.learn",
-      "photo": "/images/speakers/raul-john-aju.webp"
-    },
-    {
-      "name": "Fida AbdulRasheed",
-      "title": "Quantum Computing & AI Practitioner",
-      "photo": "/images/speakers/fida-abdulrasheed.webp",
+    "Fida AbdulRasheed": {
       "links": {
         "linkedin": "https://www.linkedin.com/in/fida-abdulrasheed-705309308/"
       }
     },
-    {
-      "name": "Ajmal Ibn Mohammed Althaf",
-      "title": "Head of Growth & Scientific Lead, QuantumX Foundation",
-      "photo": "/images/speakers/ajmal-5b8288db.webp",
+    "Ajmal Ibn Mohammed Althaf": {
       "profileUrl": "/founder/ajmal"
-    },
-    {
-      "name": "Muhammed Ameen Sulaiman",
-      "title": "Head of Operations, QuantumX Foundation",
-      "photo": "/images/speakers/ameen.webp"
-    },
-    {
-      "name": "Abdul Samad",
-      "title": "Head of Ventures, QuantumX Foundation",
-      "photo": "/images/speakers/abdul-samad.webp"
-    },
-    {
-      "name": "Shreyansu Panda",
-      "title": "Research Engineer, QuantumX Foundation",
-      "photo": "/images/speakers/shreyansu-panda.webp"
     }
-  ]
+  }
 }

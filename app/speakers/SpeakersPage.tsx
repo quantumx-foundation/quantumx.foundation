@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { defaultViewport, defaultTransition } from '@/lib/motion-variants';
-import { speakersContent, speakers } from '@/content/speakers';
+import { speakersContent, type Speaker } from '@/content/speakers';
 import { SpeakerCard } from '@/components/speakers/SpeakerCard';
 
-export function SpeakersPage() {
+export function SpeakersPage({ speakers }: { speakers: Speaker[] }) {
   return (
     <main className="min-h-screen bg-background text-text-primary">
       {/* Hero */}

@@ -8,6 +8,7 @@ import { CapabilitiesSection } from '@/components/sections/CapabilitiesSection';
 import { FromTheLabSection } from '@/components/sections/FromTheLabSection';
 import { VenturesSection } from '@/components/sections/VenturesSection';
 import { EventsSection } from '@/components/sections/EventsSection';
+import { loadEvents } from '@/lib/community';
 import { RoomsSection } from '@/components/sections/RoomsSection';
 import { NewsletterSection } from '@/components/sections/NewsletterSection';
 import { AskAiSection } from '@/components/sections/AskAiSection';
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <main>
       <HeroSection />
@@ -59,7 +60,7 @@ export default function HomePage() {
       <CapabilitiesSection />
       <FromTheLabSection posts={latestPosts(3)} />
       <VenturesSection />
-      <EventsSection />
+      <EventsSection events={await loadEvents()} />
       <RoomsSection />
       {/* <DiscordCtaSection /> */}
       <NewsletterSection />

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { defaultViewport, defaultTransition } from '@/lib/motion-variants';
-import { eventsContent, isUpcoming, sortedEvents } from '@/content/events';
+import { eventsContent, isUpcoming, sortedEvents, type Event } from '@/content/events';
 import { EventCard } from '@/components/events/EventCard';
 import { MomentsGallery } from '@/components/events/MomentsGallery';
 import { site } from '@/content/site';
@@ -24,9 +24,9 @@ const eventFilters = [
 
 type EventFilter = (typeof eventFilters)[number]['id'];
 
-export function EventsPage() {
+export function EventsPage({ events: listed }: { events: Event[] }) {
   const [filter, setFilter] = useState<EventFilter>('all');
-  const allEvents = sortedEvents();
+  const allEvents = sortedEvents(listed);
   const groups: Record<EventFilter, typeof allEvents> = {
     all: allEvents,
     upcoming: allEvents.filter((event) => isUpcoming(event.date)),

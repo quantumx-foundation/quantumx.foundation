@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { loadSpeakers } from '@/lib/community';
 import { SpeakersPage } from './SpeakersPage';
 
 export const metadata: Metadata = {
@@ -31,6 +32,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
-  return <SpeakersPage />;
+export default async function Page() {
+  return <SpeakersPage speakers={await loadSpeakers()} />;
 }

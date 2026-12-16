@@ -1,10 +1,10 @@
 /**
- * Speakers page content.
- * Edit content/speakers.json to add or change speakers.
+ * Speakers page content. The speakers are the speaker wall managed in the
+ * QuantumX admin portal, read from quantumx.community at build time (see
+ * lib/community.ts), in the portal's order.
  *
- * Each speaker needs a `name` and `title`. Everything else is optional:
- * - `photo`: path under /public (e.g. "/images/speakers/name.webp").
- *   Leave it out and the card falls back to the speaker's initials.
+ * content/speakers.json holds the headings, plus extras by speaker name that
+ * the portal doesn't keep:
  * - `profileUrl`: internal page for the speaker, if we host one.
  * - `links`: any subset of youtube / x / instagram / linkedin / website.
  */
@@ -27,15 +27,11 @@ export type Speaker = {
   links?: SpeakerLinks;
 };
 
-export type SpeakersContent = {
+export const speakersContent = data as {
   heading: string;
   subheading: string;
-  speakers: Speaker[];
+  extras: Record<string, Pick<Speaker, 'profileUrl' | 'links'>>;
 };
-
-export const speakersContent: SpeakersContent = data as SpeakersContent;
-
-export const speakers: Speaker[] = speakersContent.speakers;
 
 /** Initials fallback used when a speaker has no photo. */
 export function initials(name: string): string {
