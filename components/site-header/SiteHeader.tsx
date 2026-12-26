@@ -164,13 +164,26 @@ export function SiteHeader() {
           className="shrink-0 text-text-primary hover:opacity-80 transition-opacity"
           aria-label="QuantumX Foundation home"
         >
-          <Image
-            src="/images/brand/app-icon-black.png"
-            alt=""
-            width={40}
-            height={40}
-            className="h-8 w-8 md:h-9 md:w-9"
-          />
+          {/* Christmas logo. The negative margins stop the larger logo from moving the header. */}
+          <span className="relative -my-1 block h-10 w-10 md:-my-1.5 md:h-12 md:w-12">
+            <Image
+              src="/images/brand/app-icon-black.png"
+              alt=""
+              width={48}
+              height={48}
+              loading="eager"
+              className="h-full w-full"
+            />
+            {/* Offsets are percentages of the logo, so the cap stays on the mark at any size. */}
+            <Image
+              src="/images/brand/santa-cap.webp"
+              alt=""
+              width={240}
+              height={147}
+              loading="eager"
+              className="absolute left-[30.4%] top-[-2.1%] h-auto w-[44.1%] max-w-none"
+            />
+          </span>
         </Link>
         <div className="flex items-center gap-4 md:gap-6">
           <DesktopNav />
