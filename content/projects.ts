@@ -66,12 +66,12 @@ export const projectsContent: ProjectsContent = {
       {
         icon: 'learn',
         label: 'Learn & build',
-        projectNumbers: ['03', '04', '05'],
+        projectNumbers: ['03', '04', '06'],
       },
       {
         icon: 'secure',
         label: 'Secure & track',
-        projectNumbers: ['01', '02', '06', '07'],
+        projectNumbers: ['01', '02', '05', '07', '08'],
       },
     ],
   },
@@ -114,6 +114,15 @@ export const projectsContent: ProjectsContent = {
     },
     {
       number: '05',
+      name: 'Zorqa',
+      tagline: 'Satellite command security',
+      icon: 'shield',
+      description:
+        'Security software for satellite operators. Your team approves every command and software update, and the satellite checks that approval before it runs anything.',
+      href: 'https://zorqa.space/',
+    },
+    {
+      number: '06',
       name: 'QuantumX Quark',
       tagline: 'Hands-on quantum tooling',
       icon: 'tooling',
@@ -123,7 +132,7 @@ export const projectsContent: ProjectsContent = {
       group: 'opensource',
     },
     {
-      number: '06',
+      number: '07',
       name: 'Qubit Database',
       tagline: 'Track quantum hardware',
       icon: 'database',
@@ -133,7 +142,7 @@ export const projectsContent: ProjectsContent = {
       group: 'opensource',
     },
     {
-      number: '07',
+      number: '08',
       name: 'Quantum Vulnerability System',
       tagline: 'Monitor crypto at risk',
       icon: 'shield',

@@ -56,6 +56,7 @@ export const projectLinks = [
   { label: 'QxACE', href: '/projects/qxace' },
   { label: 'QxQuark', href: '/projects/qxquark' },
   { label: 'DsynQ', href: '/projects/dsynq' },
+  { label: 'Zorqa', href: 'https://zorqa.space/' },
   { label: 'QuantumX Vault', href: 'http://qxvault.quantumx.technology/' },
   { label: 'Qubit Database', href: 'https://qubit.quantumx.technology/' },
   { label: 'Vulnerability Database', href: 'https://vulnerable.quantumx.technology/' },
